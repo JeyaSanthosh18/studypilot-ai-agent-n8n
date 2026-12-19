@@ -2,7 +2,7 @@
 
 An AI agent that reads each question and **decides on its own** whether to use a Calculator, Wikipedia, or answer directly. Built with n8n, Google Gemini, and Docker, running fully on a local machine at zero cost.
 
-![StudyPilot workflow in n8n](screenshots/workflow-canvas.png)
+![StudyPilot workflow in n8n](workflow-canvas.png)
 
 ## Features
 - **Tool routing:** the LLM picks the right tool from the user's input, guided by a system prompt
@@ -51,7 +51,7 @@ flowchart LR
 
 I debugged each run in n8n's execution logs to confirm which tools were called and what the agent passed to them.
 
-![Execution log showing the agent declining a live-news question](screenshots/execution-log.png)
+![Execution log showing the agent declining a live-news question](execution-log.png)
 
 ## Limitations
 - Wikipedia covers encyclopedic facts only, with no live news or prices

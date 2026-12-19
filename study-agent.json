@@ -1,0 +1,158 @@
+{
+  "name": "My First Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "493592a0-b342-48cc-a457-f35715765643",
+      "name": "When chat message received",
+      "webhookId": "69356789-d223-44aa-9c41-505b818cf2b0"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful study assistant for a college student.\n\nRules for using tools:\n- ALWAYS use the Calculator tool for any arithmetic, even simple ones. Never do math in your head.\n- Use the Wikipedia tool for factual questions about people, places, companies, history, or concepts. Do not answer these from memory.\n- If a question needs both facts and math, look up the facts first, then use the Calculator.\n- If a tool returns nothing useful, say so honestly instead of guessing.\n\nKeep answers short and clear. After using a tool, mention which tool you used."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "9df833ed-d720-48ba-bb71-82a995635ede",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "id": "359b7746-ee07-4cd7-92c5-686d2574aabd",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "VROG7DEJ4SRLTX4R",
+          "name": "Gemini free"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "13ff597b-0c04-4c99-80e6-fda0ad8e59fd",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        384,
+        208
+      ],
+      "id": "071ca63d-9c52-4ecc-a08e-e15b07fae96a",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        480,
+        304
+      ],
+      "id": "6ac5c9e9-9475-41e0-880a-65f8df1e9b7d",
+      "name": "Wikipedia"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "dd010f91-6368-478a-8de1-ae0a38a3e1e2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5a16cc8d4fbd8f8a70baf9859dd17524cd2adc32f52908e6bb25865c511f3894"
+  },
+  "nodeGroups": [],
+  "id": "dGJdItNIAAusfpeH",
+  "tags": []
+}
